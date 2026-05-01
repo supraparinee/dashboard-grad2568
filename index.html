@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>รายงานสรุปเส้นทางการศึกษาต่อ - โรงเรียนวัดโพธิ์ผักไห่(เวชพันธุ์อนุสรณ์)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #1e3a5f;
+    --navy-deep: #14233d;
+    --sky: #7fb3d5;
+    --sky-light: #bbdefb;
+    --sky-pastel: #e3f2fd;
+    --bg: #f5f9fc;
+    --gold: #d4a373;
+    --rose: #c08497;
+    --mint: #88c9bf;
+  }
+  *{ font-family: 'Sarabun', sans-serif; }
+  body { background: linear-gradient(180deg, #f5f9fc 0%, #e3f2fd 100%); min-height: 100vh; }
+  .card { background: #ffffff; border-radius: 18px; box-shadow: 0 4px 20px rgba(30, 58, 95, 0.08); border: 1px solid rgba(30, 58, 95, 0.06); transition: all 0.3s ease; }
+  .card:hover { box-shadow: 0 8px 28px rgba(30, 58, 95, 0.12); transform: translateY(-2px); }
+  .stat-card { background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%); }
+  .navy-grad { background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%); }
+  .section-title { color: #1e3a5f; border-left: 5px solid #7fb3d5; padding-left: 14px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+  .badge-m3 { background: #bbdefb; color: #1e3a5f; }
+  .badge-m6 { background: #fce4ec; color: #880e4f; }
+  table th { background: #1e3a5f; color: white; font-weight: 600; }
+  table tr:nth-child(even) { background: #f5f9fc; }
+  table tr:hover { background: #e3f2fd; }
+  .chart-container { position: relative; height: 320px; }
+  .chart-container-tall { position: relative; height: 380px; }
+  @media (max-width: 768px) {
+    .chart-container, .chart-container-tall { height: 280px; }
+  }
+  .pulse-dot { animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+</style>
+</head>
+<body class="text-slate-800">
+
+<!-- HEADER -->
+<header class="navy-grad text-white py-8 px-4 md:px-8 shadow-lg">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center gap-3 mb-2">
+      <div class="w-3 h-3 rounded-full bg-emerald-400 pulse-dot"></div>
+      <span class="text-xs uppercase tracking-widest text-sky-200">Education Pathway Report 2568</span>
+    </div>
+    <h1 class="text-2xl md:text-4xl font-bold leading-tight">
+      รายงานสรุปเส้นทางการศึกษาต่อ
+    </h1>
+    <h2 class="text-lg md:text-2xl font-medium text-sky-100 mt-2">
+      นักเรียนชั้น ม.3 และ ม.6 ปีการศึกษา 2568
+    </h2>
+    <p class="text-sm md:text-base text-sky-200 mt-1">
+      โรงเรียนวัดโพธิ์ผักไห่(เวชพันธุ์อนุสรณ์)
+    </p>
+    <p class="text-xs text-sky-300 mt-3 italic">
+      * ข้อมูลจากการสำรวจ อัพเดท 1 พฤษภาคม 2569
+    </p>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 md:px-8 py-8 space-y-10">
+
+  <!-- OVERVIEW CARDS -->
+  <section>
+    <h3 class="text-xl font-bold section-title mb-5">ภาพรวม</h3>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="card stat-card p-5">
+        <p class="text-sm text-slate-500">นักเรียนทั้งหมด</p>
+        <p class="text-3xl md:text-4xl font-bold text-[#1e3a5f] mt-1">40</p>
+        <p class="text-xs text-slate-400 mt-1">คน</p>
+      </div>
+      <div class="card stat-card p-5">
+        <p class="text-sm text-slate-500">นักเรียน ม.3</p>
+        <p class="text-3xl md:text-4xl font-bold text-[#2c5282] mt-1">18</p>
+        <p class="text-xs text-slate-400 mt-1">คน</p>
+      </div>
+      <div class="card stat-card p-5">
+        <p class="text-sm text-slate-500">นักเรียน ม.6</p>
+        <p class="text-3xl md:text-4xl font-bold text-[#2c5282] mt-1">22</p>
+        <p class="text-xs text-slate-400 mt-1">คน (ม.6/1: 6, ม.6/2: 16)</p>
+      </div>
+      <div class="card stat-card p-5">
+        <p class="text-sm text-slate-500">อัตราศึกษาต่อ</p>
+        <p class="text-3xl md:text-4xl font-bold text-emerald-700 mt-1">90%</p>
+        <p class="text-xs text-slate-400 mt-1">36 จาก 40 คน</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON OVERVIEW CHART -->
+  <section class="card p-6">
+    <h3 class="text-xl font-bold section-title mb-4">เปรียบเทียบเส้นทางการศึกษาต่อ ม.3 vs ม.6</h3>
+    <p class="text-sm text-slate-500 mb-4">ภาพรวมการตัดสินใจของนักเรียนแต่ละระดับชั้น</p>
+    <div class="chart-container-tall">
+      <canvas id="comparisonChart"></canvas>
+    </div>
+  </section>
+
+  <!-- M.3 SECTION -->
+  <section>
+    <div class="flex items-center gap-3 mb-5">
+      <span class="badge badge-m3">ระดับชั้น ม.3</span>
+      <h3 class="text-2xl font-bold text-[#1e3a5f]">นักเรียนจบ ม.3 (18 คน)</h3>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- M.3 path pie -->
+      <div class="card p-6">
+        <h4 class="font-semibold text-[#1e3a5f] mb-2">เส้นทางที่เลือกศึกษาต่อ</h4>
+        <p class="text-xs text-slate-500 mb-3">นักเรียน ม.3 ส่วนใหญ่เลือกต่อ ม.4</p>
+        <div class="chart-container">
+          <canvas id="m3PathChart"></canvas>
+        </div>
+      </div>
+
+      <!-- M.3 schools -->
+      <div class="card p-6">
+        <h4 class="font-semibold text-[#1e3a5f] mb-2">สถานศึกษาที่เข้าศึกษาต่อ (ต่อ ม.4)</h4>
+        <p class="text-xs text-slate-500 mb-3">โรงเรียนเดิมเป็นตัวเลือกหลัก</p>
+        <div class="chart-container">
+          <canvas id="m3SchoolChart"></canvas>
+        </div>
+      </div>
+
+      <!-- M.3 track -->
+      <div class="card p-6">
+        <h4 class="font-semibold text-[#1e3a5f] mb-2">สายการเรียนที่เลือก (สาย ม.ปลาย)</h4>
+        <p class="text-xs text-slate-500 mb-3">นักเรียน ม.3 ที่เลือกต่อ ม.4 ทุกคนเลือกสายวิทย์-คณิต</p>
+        <div class="chart-container">
+          <canvas id="m3TrackChart"></canvas>
+        </div>
+      </div>
+
+      <!-- M.3 province -->
+      <div class="card p-6">
+        <h4 class="font-semibold text-[#1e3a5f] mb-2">จังหวัดที่ตั้งของสถานศึกษาต่อ</h4>
+        <p class="text-xs text-slate-500 mb-3">นักเรียนส่วนใหญ่ยังคงศึกษาต่อในจังหวัดเดิม</p>
+        <div class="chart-container">
+          <canvas id="m3ProvinceChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- M.3 Detail Table -->
+    <div class="card p-6 mt-5 overflow-x-auto">
+      <h4 class="font-semibold text-[#1e3a5f] mb-3">รายละเอียดนักเรียน ม.3</h4>
+      <table class="w-full text-sm">
+        <thead>
+          <tr>
+            <th class="px-3 py-2 text-left rounded-tl-lg">ลำดับ</th>
+            <th class="px-3 py-2 text-left">ชื่อ-สกุล</th>
+            <th class="px-3 py-2 text-left">เส้นทาง</th>
+            <th class="px-3 py-2 text-left">สถานศึกษา</th>
+            <th class="px-3 py-2 text-left rounded-tr-lg">สายการเรียน</th>
+          </tr>
+        </thead>
+        <tbody id="m3Table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- M.6 SECTION -->
+  <section>
+    <div class="flex items-center gap-3 mb-5">
+      <span class="badge badge-m6">ระดับชั้น ม.6</span>
+      <h3 class="text-2xl font-bold text-[#1e3a5f]">นักเรียนจบ ม.6 (22 คน)</h3>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- M.6 path pie -->
+      <div class="card p-6">
+        <h4 class="font-semibold text-[#1e3a5f] mb-2">เส้นทางที่เลือกศึกษาต่อ</h4>
+        <p class="text-xs text-slate-500 mb-3">มหาวิทยาลัย / ปวส. / ไม่ศึกษาต่อ</p>
+        <div class="chart-container">
+          <canvas id="m6PathChart"></canvas>
+        </div>
+      </div>
+
+      <!-- M.6 by class -->
+      <div class="card p-6">
+        <h4 class="font-semibold text-[#1e3a5f] mb-2">เปรียบเทียบ ม.6/1 และ ม.6/2</h4>
+        <p class="text-xs text-slate-500 mb-3">การกระจายของนักเรียนแต่ละห้อง</p>
+        <div class="chart-container">
+          <canvas id="m6ClassChart"></canvas>
+        </div>
+      </div>
+
+      <!-- M.6 province -->
+      <div class="card p-6 lg:col-span-2">
+        <h4 class="font-semibold text-[#1e3a5f] mb-2">จังหวัดที่ตั้งของสถานศึกษาต่อ (ม.6)</h4>
+        <p class="text-xs text-slate-500 mb-3">นักเรียน ม.6 ศึกษาต่อกระจายในหลายจังหวัด</p>
+        <div class="chart-container">
+          <canvas id="m6ProvinceChart"></canvas>
+        </div>
+      </div>
+
+      <!-- M.6 university type -->
+      <div class="card p-6">
+        <h4 class="font-semibold text-[#1e3a5f] mb-2">ประเภทสถานศึกษา (มหาวิทยาลัย)</h4>
+        <p class="text-xs text-slate-500 mb-3">นักเรียนที่เลือกเรียนระดับอุดมศึกษา</p>
+        <div class="chart-container">
+          <canvas id="m6UnivTypeChart"></canvas>
+        </div>
+      </div>
+
+      <!-- M.6 not continue reasons -->
+      <div class="card p-6">
+        <h4 class="font-semibold text-[#1e3a5f] mb-2">เหตุผลที่ไม่ศึกษาต่อ (4 คน)</h4>
+        <p class="text-xs text-slate-500 mb-3">ปัจจัยหลักจากนักเรียน ม.6</p>
+        <div class="chart-container">
+          <canvas id="m6ReasonChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- M.6 Detail Table -->
+    <div class="card p-6 mt-5 overflow-x-auto">
+      <h4 class="font-semibold text-[#1e3a5f] mb-3">รายละเอียดนักเรียน ม.6</h4>
+      <table class="w-full text-sm">
+        <thead>
+          <tr>
+            <th class="px-3 py-2 text-left rounded-tl-lg">ลำดับ</th>
+            <th class="px-3 py-2 text-left">ชื่อ-สกุล</th>
+            <th class="px-3 py-2 text-left">ห้อง</th>
+            <th class="px-3 py-2 text-left">เส้นทาง</th>
+            <th class="px-3 py-2 text-left">สถานศึกษา / สาขา</th>
+            <th class="px-3 py-2 text-left rounded-tr-lg">จังหวัด</th>
+          </tr>
+        </thead>
+        <tbody id="m6Table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- KEY INSIGHTS -->
+  <section class="card p-6 navy-grad text-white">
+    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+      <span class="text-2xl">📌</span> ข้อค้นพบสำคัญ (Key Insights)
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <p class="font-semibold text-sky-200 mb-1">ม.3 → ม.4</p>
+        <p>16 จาก 18 คน (89%) เลือกต่อ ม.4 และ <strong>14 คน</strong> เลือกเรียนต่อที่ <strong>โรงเรียนเดิม</strong> ทุกคนเลือกสายวิทย์-คณิตฯ</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <p class="font-semibold text-sky-200 mb-1">ม.3 → ปวช.</p>
+        <p>มีนักเรียน 2 คนเลือกเรียนต่อสายอาชีพ ไปยังวิทยาลัยเทคโนโลยีผดุงเสนาบริหารธุรกิจ (สาขาบัญชี)</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <p class="font-semibold text-sky-200 mb-1">ม.6 → อุดมศึกษา</p>
+        <p>12 คน (55%) เลือกเรียนต่อมหาวิทยาลัย โดยกลุ่มยอดนิยม คือ <strong>มหาวิทยาลัยราชภัฏ</strong> ในพื้นที่ใกล้เคียง</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <p class="font-semibold text-sky-200 mb-1">ม.6 → ปวส.</p>
+        <p>6 คน (27%) เลือกเรียนต่อ ปวส. กระจุกตัวที่ <strong>วิทยาลัยเทคนิคพระนครศรีอยุธยา</strong> และสายไฟฟ้ากำลังเป็นที่นิยม</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <p class="font-semibold text-sky-200 mb-1">ไม่ศึกษาต่อ</p>
+        <p>4 คน (18% ของ ม.6) เหตุผลหลักคือ <strong>ทำงานเก็บเงินก่อน</strong> และมีบางส่วนระบุปัจจัยทางครอบครัว/เศรษฐกิจ</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <p class="font-semibold text-sky-200 mb-1">การกระจายเชิงพื้นที่</p>
+        <p>นักเรียนส่วนใหญ่ศึกษาต่อใน <strong>พระนครศรีอยุธยา</strong> และจังหวัดใกล้เคียง (ปทุมธานี, อ่างทอง, สมุทรปราการ) มีเพียง 1 คนที่ไปไกลถึง <strong>พะเยา</strong></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="text-center text-xs text-slate-500 py-6 px-4">
+  <p>โรงเรียนวัดโพธิ์ผักไห่(เวชพันธุ์อนุสรณ์) | รายงานสรุปเส้นทางการศึกษาต่อ ปีการศึกษา 2568</p>
+  <p class="mt-1">จัดทำโดย นางสาวสุประภารินี โลหิตหาญ · อัพเดท 1 พฤษภาคม 2569</p>
+</footer>
+
+<script>
+  // ============= COLOR PALETTE =============
+  const COLORS = {
+    navy: '#1e3a5f',
+    navyDeep: '#14233d',
+    sky: '#7fb3d5',
+    skyLight: '#bbdefb',
+    skyPastel: '#e3f2fd',
+    gold: '#d4a373',
+    rose: '#c08497',
+    mint: '#88c9bf',
+    coral: '#e8a87c',
+    lavender: '#b4a7d6',
+    soft: '#a8dadc'
+  };
+
+  Chart.defaults.font.family = "'Sarabun', sans-serif";
+  Chart.defaults.color = '#475569';
+  Chart.defaults.plugins.legend.labels.padding = 14;
+  Chart.defaults.plugins.legend.labels.font = { size: 12 };
+
+  // ============= DATA =============
+  const m3Students = [
+    { no: 1, name: 'เพชรยุทธ์ กลีบยี่โถ (ภูมิ)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 2, name: 'พิชญธิดา เชิดแสง (โฟกัส)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 3, name: 'ภานุมาศ กิจสะสม (เฟิส)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 4, name: 'วัชรพงศ์ เลิศเสถียร (เก้า)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 5, name: 'ณัฐริดา แก้วไสว (เนส)', path: 'ต่อ ม.4', school: 'โรงเรียนผักไห่สุทธาประมุข', track: 'วิทย์-คณิตฯ' },
+    { no: 6, name: 'ณัฐวดี เกตุโกมล (อิง)', path: 'ปวช.', school: 'วิทยาลัยเทคโนโลยีผดุงเสนาบริหารธุรกิจ', track: 'บัญชี' },
+    { no: 7, name: 'วศิน วิเศษสุวรรณ์ (บี)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 8, name: 'ธรรมนาถ พูลสอน (กาฟิว)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 9, name: 'นฤกานต์ ศิลปะ (รุ้ง)', path: 'ต่อ ม.4', school: 'โรงเรียนโยบูรณะ (กรุงเทพฯ)', track: 'วิทย์-คณิตฯ' },
+    { no: 10, name: 'ฐิติมา กระจกเหลี่ยม (พลอย)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 11, name: 'รุ่งจิรา ทองเดชะ (มิ้น)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 12, name: 'ชัยวัฒน์ เลี้ยงสุขสันต์ (ลิ้ง)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 13, name: 'ณัฐพล จีนไทย (ฉลาม)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 14, name: 'ภัทรกร มีอนันต์ (ปังคุง)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 15, name: 'นันทภัทร สิงห์เดช (ปิ่น)', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 16, name: 'ผ่องนภา สมาคม', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' },
+    { no: 17, name: 'พรชนก เพ็งเคลือบ (หนิง)', path: 'ปวช.', school: '(รอข้อมูล)', track: '(รอข้อมูล)' },
+    { no: 18, name: 'รัตน์ติกา อาศัย', path: 'ต่อ ม.4', school: 'โรงเรียนเดิม', track: 'วิทย์-คณิตฯ' }
+  ];
+
+  const m6Students = [
+    { no: 1, name: 'พีรพัฒน์ ศรีสายคำ (ตูน)', cls: 'ม.6/2', path: 'ปวส.', detail: 'วิทยาลัยเทคนิคพระนครศรีอยุธยา - ช่างไฟฟ้ากำลัง', province: 'พระนครศรีอยุธยา' },
+    { no: 2, name: 'รัชกฤช ทิพวารี (ริว)', cls: 'ม.6/2', path: 'ปวส.', detail: 'วิทยาลัยเทคนิคอ่างทอง - ไฟฟ้ากำลัง', province: 'อ่างทอง' },
+    { no: 3, name: 'ธีระพันธ์ ภู่ระย้า (บาส)', cls: 'ม.6/2', path: 'มหาวิทยาลัย', detail: 'มหาวิทยาลัยพาณิชย์นอก - เทคโนโลยี', province: 'พระนครศรีอยุธยา' },
+    { no: 4, name: 'วันวิสา อ่อนดี (ใบบัว)', cls: 'ม.6/2', path: 'ไม่ศึกษาต่อ', detail: 'ทำงานเก็บเงินก่อน', province: '-' },
+    { no: 5, name: 'พิมพ์วิภา ขันยา (พิมพ์)', cls: 'ม.6/2', path: 'ไม่ศึกษาต่อ', detail: 'ทำงานเก็บเงินก่อน', province: '-' },
+    { no: 6, name: 'คาวี คงสินชัย (เคน)', cls: 'ม.6/2', path: 'ปวส.', detail: 'วิทยาลัยเทคโนโลยีไทย-ไต้หวัน (BDI) - เทคโนโลยีธุรกิจดิจิทัล', province: 'สมุทรปราการ' },
+    { no: 7, name: 'แอนดริว เวเบอร์ (แอน)', cls: 'ม.6/2', path: 'ไม่ศึกษาต่อ', detail: 'ปัจจัยภายในครอบครัว, ทำงานเก็บเงินก่อน', province: '-' },
+    { no: 8, name: 'พงศธร เกิดวาจา (บูม)', cls: 'ม.6/2', path: 'มหาวิทยาลัย', detail: 'ราชภัฏพระนครศรีอยุธยา - ศิลปะศึกษา', province: 'พระนครศรีอยุธยา' },
+    { no: 9, name: 'ณัฐธิดา ทรงกิจ (แสตมป์)', cls: 'ม.6/2', path: 'มหาวิทยาลัย', detail: 'ราชภัฏวไลยอลงกรณ์ - อาหารและเครื่องดื่ม', province: 'ปทุมธานี' },
+    { no: 10, name: 'สุธาสินี แซ่เบ้ (เตย)', cls: 'ม.6/2', path: 'มหาวิทยาลัย', detail: 'มหาวิทยาลัยวไลยอลงกรณ์ - อาหารและเครื่องดื่ม', province: 'ปทุมธานี' },
+    { no: 11, name: 'นพรัตน์ พัฒนโชคไพศาล (มิ้น)', cls: 'ม.6/2', path: 'ไม่ศึกษาต่อ', detail: 'ปัญหาเศรษฐกิจการเงิน, ทำงานเก็บเงินก่อน', province: '-' },
+    { no: 12, name: 'มนัสยา คำธารา (ปิ่น)', cls: 'ม.6/1', path: 'มหาวิทยาลัย', detail: '(รอข้อมูล)', province: '-' },
+    { no: 13, name: 'ชนารัตน์ คุ้มภักดี (ไอซ์)', cls: 'ม.6/1', path: 'มหาวิทยาลัย', detail: 'ราชภัฏพระนคร - การจัดการโลจิสติกส์', province: 'กรุงเทพฯ' },
+    { no: 14, name: 'ดลณภพ กุณฑลรัตน์ (มิก)', cls: 'ม.6/1', path: 'มหาวิทยาลัย', detail: 'ราชมงคลสุวรรณภูมิ - วิศวกรรมเครื่องกล', province: 'พระนครศรีอยุธยา' },
+    { no: 15, name: 'ศิริยากรณ์ ฉิวเฉื่อย (ตอง)', cls: 'ม.6/2', path: 'มหาวิทยาลัย', detail: 'มหาวิทยาลัยเทคนิคพระนครศรีอยุธยา - ไฟฟ้ากำลัง', province: 'พระนครศรีอยุธยา' },
+    { no: 16, name: 'สาทิส ทับยาณี (ดิว)', cls: 'ม.6/2', path: 'มหาวิทยาลัย', detail: 'วิทยาลัยเทคโนโลยีไทย-ไต้หวัน - เทคโนโลยีธุรกิจดิจิตอล', province: 'สมุทรปราการ' },
+    { no: 17, name: 'ศศิวิมล รอดภัย (แตงโม)', cls: 'ม.6/2', path: 'มหาวิทยาลัย', detail: 'ราชภัฏพระนครศรีอยุธยา - รัฐประศาสนศาสตร์', province: 'พระนครศรีอยุธยา' },
+    { no: 18, name: 'ณัฐธิชา มิเชล ทองพระจันทร์ (มิเชล)', cls: 'ม.6/1', path: 'มหาวิทยาลัย', detail: 'มหาวิทยาลัยพะเยา - วิทยาศาสตร์และเทคโนโลยีการอาหาร', province: 'พะเยา' },
+    { no: 19, name: 'สิริรัตน์ ม่วงวิเศษ (ชมพู่)', cls: 'ม.6/2', path: 'มหาวิทยาลัย', detail: 'ราชภัฏวไลยอลงกรณ์ - นิติศาสตร์', province: 'ปทุมธานี' },
+    { no: 20, name: 'วนิดา ประมวลสุข (มีน)', cls: 'ม.6/1', path: 'ปวส.', detail: 'วิทยาลัยเทคโนโลยีพณิชยการอยุธยา - บัญชี', province: 'พระนครศรีอยุธยา' },
+    { no: 21, name: 'วรรณษา สุขกล้า (ปู)', cls: 'ม.6/1', path: 'ปวส.', detail: 'วิทยาลัยเทคโนโลยีพณิชยการอยุธยา - การบัญชี', province: 'พระนครศรีอยุธยา' },
+    { no: 22, name: 'ภูริ กลิ่นขจร (คริสโตเฟอร์)', cls: 'ม.6/2', path: 'ปวส.', detail: 'เทคนิคพระนครศรีอยุธยา - เมคคาทรอนิคส์', province: 'พระนครศรีอยุธยา' }
+  ];
+
+  // ============= TABLES =============
+  function pathBadge(path){
+    const map = {
+      'ต่อ ม.4': 'bg-sky-100 text-sky-800',
+      'ปวช.': 'bg-amber-100 text-amber-800',
+      'ปวส.': 'bg-orange-100 text-orange-800',
+      'มหาวิทยาลัย': 'bg-emerald-100 text-emerald-800',
+      'ไม่ศึกษาต่อ': 'bg-rose-100 text-rose-800'
+    };
+    return `<span class="px-2 py-1 rounded text-xs font-medium ${map[path]||'bg-slate-100'}">${path}</span>`;
+  }
+
+  document.getElementById('m3Table').innerHTML = m3Students.map(s => `
+    <tr>
+      <td class="px-3 py-2">${s.no}</td>
+      <td class="px-3 py-2 font-medium">${s.name}</td>
+      <td class="px-3 py-2">${pathBadge(s.path)}</td>
+      <td class="px-3 py-2">${s.school}</td>
+      <td class="px-3 py-2 text-slate-600">${s.track}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('m6Table').innerHTML = m6Students.map(s => `
+    <tr>
+      <td class="px-3 py-2">${s.no}</td>
+      <td class="px-3 py-2 font-medium">${s.name}</td>
+      <td class="px-3 py-2"><span class="text-xs text-slate-600">${s.cls}</span></td>
+      <td class="px-3 py-2">${pathBadge(s.path)}</td>
+      <td class="px-3 py-2 text-slate-600">${s.detail}</td>
+      <td class="px-3 py-2 text-slate-600">${s.province}</td>
+    </tr>
+  `).join('');
+
+  // ============= CHARTS =============
+
+  // Comparison
+  new Chart(document.getElementById('comparisonChart'), {
+    type: 'bar',
+    data: {
+      labels: ['ต่อ ม.4', 'ปวช.', 'ปวส.', 'มหาวิทยาลัย', 'ไม่ศึกษาต่อ'],
+      datasets: [
+        {
+          label: 'ม.3',
+          data: [16, 2, 0, 0, 0],
+          backgroundColor: COLORS.sky,
+          borderRadius: 8,
+          borderWidth: 0
+        },
+        {
+          label: 'ม.6',
+          data: [0, 0, 6, 12, 4],
+          backgroundColor: COLORS.navy,
+          borderRadius: 8,
+          borderWidth: 0
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y} คน` } }
+      },
+      scales: {
+        y: { beginAtZero: true, ticks: { stepSize: 2, callback: v => v + ' คน' }, grid: { color: '#e2e8f0' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // M3 Path
+  new Chart(document.getElementById('m3PathChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['ต่อ ม.4 (16 คน)', 'ปวช. (2 คน)'],
+      datasets: [{
+        data: [16, 2],
+        backgroundColor: [COLORS.sky, COLORS.gold],
+        borderWidth: 3,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: { callbacks: { label: ctx => `${ctx.label}: ${(ctx.parsed / 18 * 100).toFixed(1)}%` } }
+      }
+    }
+  });
+
+  // M3 Schools
+  new Chart(document.getElementById('m3SchoolChart'), {
+    type: 'bar',
+    data: {
+      labels: ['โรงเรียนเดิม', 'โรงเรียนผักไห่สุทธาประมุข', 'โรงเรียนโยบูรณะ', 'วิทยาลัยเทคโนโลยีผดุงเสนา', 'รอข้อมูล (ปวช.)'],
+      datasets: [{
+        label: 'จำนวนนักเรียน',
+        data: [14, 1, 1, 1, 1],
+        backgroundColor: [COLORS.navy, COLORS.sky, COLORS.skyLight, COLORS.gold, '#cbd5e1'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, ticks: { stepSize: 2 }, grid: { color: '#e2e8f0' } },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+
+  // M3 Track
+  new Chart(document.getElementById('m3TrackChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['สายวิทย์-คณิตฯ (16 คน)'],
+      datasets: [{
+        data: [16],
+        backgroundColor: [COLORS.mint],
+        borderWidth: 3,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: { callbacks: { label: ctx => `${ctx.label}: 100%` } }
+      }
+    }
+  });
+
+  // M3 Province
+  new Chart(document.getElementById('m3ProvinceChart'), {
+    type: 'bar',
+    data: {
+      labels: ['พระนครศรีอยุธยา', 'กรุงเทพมหานคร'],
+      datasets: [{
+        label: 'จำนวนนักเรียน',
+        data: [17, 1],
+        backgroundColor: [COLORS.navy, COLORS.coral],
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { stepSize: 2 }, grid: { color: '#e2e8f0' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // M6 Path
+  new Chart(document.getElementById('m6PathChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['มหาวิทยาลัย (12)', 'ปวส. (6)', 'ไม่ศึกษาต่อ (4)'],
+      datasets: [{
+        data: [12, 6, 4],
+        backgroundColor: [COLORS.navy, COLORS.gold, COLORS.rose],
+        borderWidth: 3,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' },
+        tooltip: { callbacks: { label: ctx => `${ctx.label}: ${(ctx.parsed / 22 * 100).toFixed(1)}%` } }
+      }
+    }
+  });
+
+  // M6 by Class
+  new Chart(document.getElementById('m6ClassChart'), {
+    type: 'bar',
+    data: {
+      labels: ['ม.6/1 (6 คน)', 'ม.6/2 (16 คน)'],
+      datasets: [
+        { label: 'มหาวิทยาลัย', data: [5, 7], backgroundColor: COLORS.navy, borderRadius: 6 },
+        { label: 'ปวส.', data: [2, 4], backgroundColor: COLORS.gold, borderRadius: 6 },
+        { label: 'ไม่ศึกษาต่อ', data: [0, 4], backgroundColor: COLORS.rose, borderRadius: 6 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'top' } },
+      scales: {
+        x: { stacked: true, grid: { display: false } },
+        y: { stacked: true, beginAtZero: true, ticks: { stepSize: 2 }, grid: { color: '#e2e8f0' } }
+      }
+    }
+  });
+
+  // M6 Province
+  new Chart(document.getElementById('m6ProvinceChart'), {
+    type: 'bar',
+    data: {
+      labels: ['พระนครศรีอยุธยา', 'ปทุมธานี', 'สมุทรปราการ', 'อ่างทอง', 'กรุงเทพฯ', 'พะเยา', 'ไม่ระบุ/รอข้อมูล'],
+      datasets: [{
+        label: 'จำนวนนักเรียน',
+        data: [9, 3, 2, 1, 1, 1, 1],
+        backgroundColor: [COLORS.navy, COLORS.sky, COLORS.gold, COLORS.mint, COLORS.coral, COLORS.lavender, '#cbd5e1'],
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#e2e8f0' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // M6 University Type
+  new Chart(document.getElementById('m6UnivTypeChart'), {
+    type: 'pie',
+    data: {
+      labels: ['ราชภัฏ', 'ราชมงคล', 'มหาวิทยาลัยรัฐอื่น', 'วิทยาลัย/เทคนิค', 'อื่นๆ'],
+      datasets: [{
+        data: [5, 1, 1, 4, 1],
+        backgroundColor: [COLORS.navy, COLORS.sky, COLORS.mint, COLORS.gold, COLORS.lavender],
+        borderWidth: 3,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } }
+    }
+  });
+
+  // M6 Reason for not continuing
+  new Chart(document.getElementById('m6ReasonChart'), {
+    type: 'bar',
+    data: {
+      labels: ['ทำงานเก็บเงินก่อน', 'ปัจจัยภายในครอบครัว', 'ปัญหาเศรษฐกิจการเงิน'],
+      datasets: [{
+        label: 'จำนวน (เลือกได้มากกว่า 1)',
+        data: [4, 1, 1],
+        backgroundColor: [COLORS.rose, COLORS.coral, COLORS.gold],
+        borderRadius: 8
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, ticks: { stepSize: 1 }, grid: { color: '#e2e8f0' } },
+        y: { grid: { display: false } }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
